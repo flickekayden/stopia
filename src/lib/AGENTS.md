@@ -21,3 +21,5 @@
 - Free-form AI endpoints without a room balance (score explanations, the AI lab) are admin-only; game payloads are size-capped in `party-input.ts` and shared category lists are saved only through a rate-limited server function.
 - Abandoned group rooms (no room update and no human seen for ROOM_IDLE_MS) are deleted best-effort by `cleanupInactiveRooms`, triggered on ~10% of room creations, so storage stays bounded without a scheduler.
 - Gemini calls in `ai.server.ts` rotate through the server-only `ai_api_keys` pool (`gemini-keys.ts` rules: free before paid, per-failure cooldowns) before the env key and gateway fallbacks, so one exhausted key never stops a round; prompts stay untouched.
+
+- Infiltrado context hints live beside the built-in server-only word bank and are returned only by the session-validated private view to the infiltrator; never put hints or the selected word in public_state.

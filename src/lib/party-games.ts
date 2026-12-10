@@ -84,7 +84,7 @@ export const PARTY_GAMES: Record<PartyGameId, PartyGameMeta> = {
     icon: "eye",
     rules: [
       "O mestre pode escolher um tema (Comida, Animal, Lugar…) ou deixar tudo misturado.",
-      "Todos veem a categoria. Só os cidadãos recebem a palavra secreta; o infiltrado não.",
+      "Todos veem a categoria. Só os cidadãos recebem a palavra secreta; o infiltrado recebe uma dica de contexto, sem a resposta.",
       "Cada um escreve uma pista curta, sem dizer a palavra.",
       "Votem em quem parece ser o infiltrado (não vale votar em si mesmo).",
       "Se o infiltrado for pego, ele ainda tem uma chance de adivinhar a palavra.",
@@ -389,6 +389,7 @@ export type PartyResults = {
 export type PartyPrivateViewData = {
   role: "infiltrado" | "cidadao" | "espectador" | null;
   word: string | null;
+  contextHint: string | null;
   myEntryId: string | null;
   mine: PartyMine | null;
 };

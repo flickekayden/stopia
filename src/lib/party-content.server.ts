@@ -56,28 +56,37 @@ export const AUTOR_PROMPTS: string[] = [
   "Qual é a coisa mais estranha para levar numa viagem?",
 ];
 
-export const INFILTRADO_WORDS: { category: string; word: string }[] = [
-  { category: "Comida", word: "Coxinha" }, { category: "Comida", word: "Feijoada" }, { category: "Comida", word: "Brigadeiro" },
-  { category: "Comida", word: "Pastel" }, { category: "Comida", word: "Pizza" }, { category: "Comida", word: "Sushi" },
-  { category: "Comida", word: "Pão de queijo" }, { category: "Comida", word: "Açaí" }, { category: "Animal", word: "Capivara" },
-  { category: "Animal", word: "Pinguim" }, { category: "Animal", word: "Girafa" }, { category: "Animal", word: "Polvo" },
-  { category: "Animal", word: "Tartaruga" }, { category: "Animal", word: "Papagaio" }, { category: "Animal", word: "Tubarão" },
-  { category: "Lugar", word: "Praia" }, { category: "Lugar", word: "Hospital" }, { category: "Lugar", word: "Aeroporto" },
-  { category: "Lugar", word: "Cinema" }, { category: "Lugar", word: "Padaria" }, { category: "Lugar", word: "Academia" },
-  { category: "Lugar", word: "Biblioteca" }, { category: "Lugar", word: "Estádio" }, { category: "Objeto", word: "Guarda-chuva" },
-  { category: "Objeto", word: "Escova de dente" }, { category: "Objeto", word: "Controle remoto" }, { category: "Objeto", word: "Travesseiro" },
-  { category: "Objeto", word: "Relógio" }, { category: "Objeto", word: "Espelho" }, { category: "Objeto", word: "Mochila" },
-  { category: "Profissão", word: "Bombeiro" }, { category: "Profissão", word: "Dentista" }, { category: "Profissão", word: "Astronauta" },
-  { category: "Profissão", word: "Palhaço" }, { category: "Profissão", word: "Cozinheiro" }, { category: "Profissão", word: "Professor" },
-  { category: "Esporte", word: "Futebol" }, { category: "Esporte", word: "Surfe" }, { category: "Esporte", word: "Xadrez" },
-  { category: "Esporte", word: "Natação" }, { category: "Esporte", word: "Vôlei" }, { category: "Esporte", word: "Boxe" },
-  { category: "Festa", word: "Carnaval" }, { category: "Festa", word: "Festa junina" }, { category: "Festa", word: "Réveillon" },
-  { category: "Festa", word: "Casamento" }, { category: "Festa", word: "Aniversário" }, { category: "Transporte", word: "Bicicleta" },
-  { category: "Transporte", word: "Metrô" }, { category: "Transporte", word: "Avião" }, { category: "Transporte", word: "Navio" },
-  { category: "Transporte", word: "Helicóptero" }, { category: "Natureza", word: "Vulcão" }, { category: "Natureza", word: "Cachoeira" },
-  { category: "Natureza", word: "Deserto" }, { category: "Natureza", word: "Arco-íris" }, { category: "Instrumento", word: "Violão" },
-  { category: "Instrumento", word: "Bateria" }, { category: "Instrumento", word: "Pandeiro" }, { category: "Instrumento", word: "Sanfona" },
+export const INFILTRADO_WORDS: { category: string; word: string; hint: string }[] = [
+  { category: "Comida", word: "Coxinha", hint: "É um lanche salgado que costuma aparecer em festas e balcões." }, { category: "Comida", word: "Feijoada", hint: "É uma refeição bem brasileira que costuma reunir várias pessoas." }, { category: "Comida", word: "Brigadeiro", hint: "É uma sobremesa pequena muito comum em comemorações." },
+  { category: "Comida", word: "Pastel", hint: "É um lanche recheado que combina com passeio de feira." }, { category: "Comida", word: "Pizza", hint: "É uma comida que costuma ser compartilhada em encontros." }, { category: "Comida", word: "Sushi", hint: "É uma comida ligada à culinária asiática e a porções pequenas." },
+  { category: "Comida", word: "Pão de queijo", hint: "É um lanche que combina com café e uma pausa durante o dia." }, { category: "Comida", word: "Açaí", hint: "É algo refrescante que costuma vir acompanhado de outros ingredientes." }, { category: "Animal", word: "Capivara", hint: "É um animal que pode ser visto em grupo perto da água." },
+  { category: "Animal", word: "Pinguim", hint: "É um animal muito associado a lugares frios e à água." }, { category: "Animal", word: "Girafa", hint: "É um animal que chama atenção quando está entre outros da mesma região." }, { category: "Animal", word: "Polvo", hint: "É um animal marinho com um jeito de se mover bem diferente." },
+  { category: "Animal", word: "Tartaruga", hint: "É um animal associado a um ritmo tranquilo e à vida longa." }, { category: "Animal", word: "Papagaio", hint: "É um animal que pode surpreender pelos sons que faz." }, { category: "Animal", word: "Tubarão", hint: "É um animal do mar que muita gente prefere observar de longe." },
+  { category: "Lugar", word: "Praia", hint: "É um lugar aberto associado a descanso e dias de calor." }, { category: "Lugar", word: "Hospital", hint: "É um lugar ligado a cuidados e à recuperação das pessoas." }, { category: "Lugar", word: "Aeroporto", hint: "É um lugar onde muita gente chega, espera e se despede." },
+  { category: "Lugar", word: "Cinema", hint: "É um lugar de lazer onde as pessoas acompanham uma história juntas." }, { category: "Lugar", word: "Padaria", hint: "É um lugar que muita gente visita cedo para levar algo para casa." }, { category: "Lugar", word: "Academia", hint: "É um lugar onde as pessoas seguem rotinas para cuidar do corpo." },
+  { category: "Lugar", word: "Biblioteca", hint: "É um lugar que combina com silêncio, concentração e descobertas." }, { category: "Lugar", word: "Estádio", hint: "É um lugar onde uma multidão pode vibrar ao mesmo tempo." }, { category: "Objeto", word: "Guarda-chuva", hint: "É um objeto que pode fazer falta quando o tempo muda." },
+  { category: "Objeto", word: "Escova de dente", hint: "É um objeto pequeno que faz parte dos cuidados diários." }, { category: "Objeto", word: "Controle remoto", hint: "É um objeto de casa que costuma passar de mão em mão." }, { category: "Objeto", word: "Travesseiro", hint: "É um objeto que ajuda a deixar um momento de descanso confortável." },
+  { category: "Objeto", word: "Relógio", hint: "É um objeto que ajuda a organizar a rotina e evitar atrasos." }, { category: "Objeto", word: "Espelho", hint: "É um objeto usado quando alguém quer conferir a própria aparência." }, { category: "Objeto", word: "Mochila", hint: "É um objeto que acompanha muita gente ao sair de casa." },
+  { category: "Profissão", word: "Bombeiro", hint: "É uma profissão ligada a emergências e a ajudar pessoas em risco." }, { category: "Profissão", word: "Dentista", hint: "É uma profissão da saúde com atendimentos e cuidados específicos." }, { category: "Profissão", word: "Astronauta", hint: "É uma profissão que exige preparo para trabalhar muito longe de casa." },
+  { category: "Profissão", word: "Palhaço", hint: "É uma profissão que usa apresentações para divertir o público." }, { category: "Profissão", word: "Cozinheiro", hint: "É uma profissão que transforma ingredientes em algo para outras pessoas." }, { category: "Profissão", word: "Professor", hint: "É uma profissão que ajuda outras pessoas a aprender coisas novas." },
+  { category: "Esporte", word: "Futebol", hint: "É um esporte coletivo que costuma reunir muita torcida." }, { category: "Esporte", word: "Surfe", hint: "É um esporte ao ar livre em que o equilíbrio faz diferença." }, { category: "Esporte", word: "Xadrez", hint: "É uma atividade competitiva em que pensar antes de agir é essencial." },
+  { category: "Esporte", word: "Natação", hint: "É um esporte em que controlar a respiração faz diferença." }, { category: "Esporte", word: "Vôlei", hint: "É um esporte coletivo em que coordenação e reflexos contam muito." }, { category: "Esporte", word: "Boxe", hint: "É um esporte de confronto em que defesa e agilidade são importantes." },
+  { category: "Festa", word: "Carnaval", hint: "É uma comemoração associada a música, roupas marcantes e muita gente." }, { category: "Festa", word: "Festa junina", hint: "É uma comemoração com comidas típicas e brincadeiras em grupo." }, { category: "Festa", word: "Réveillon", hint: "É uma comemoração em que as pessoas fazem planos para uma nova etapa." },
+  { category: "Festa", word: "Casamento", hint: "É uma comemoração que reúne pessoas para celebrar uma união." }, { category: "Festa", word: "Aniversário", hint: "É uma comemoração que costuma destacar uma pessoa do grupo." }, { category: "Transporte", word: "Bicicleta", hint: "É um transporte que pode servir tanto para passear quanto para se exercitar." },
+  { category: "Transporte", word: "Metrô", hint: "É um transporte coletivo muito associado à rotina de cidades grandes." }, { category: "Transporte", word: "Avião", hint: "É um transporte que facilita viagens para lugares distantes." }, { category: "Transporte", word: "Navio", hint: "É um transporte que pode levar pessoas e cargas em viagens longas." },
+  { category: "Transporte", word: "Helicóptero", hint: "É um transporte que pode ajudar a chegar a lugares de difícil acesso." }, { category: "Natureza", word: "Vulcão", hint: "É algo da natureza que pode transformar a paisagem de forma intensa." }, { category: "Natureza", word: "Cachoeira", hint: "É algo da natureza associado a água, som e passeios ao ar livre." },
+  { category: "Natureza", word: "Deserto", hint: "É uma paisagem em que o clima exige bastante cuidado de quem visita." }, { category: "Natureza", word: "Arco-íris", hint: "É algo da natureza que chama atenção pelas cores e dura pouco tempo." }, { category: "Instrumento", word: "Violão", hint: "É um instrumento que costuma acompanhar alguém cantando em uma roda." },
+  { category: "Instrumento", word: "Bateria", hint: "É um instrumento que ajuda a marcar o ritmo de uma apresentação." }, { category: "Instrumento", word: "Pandeiro", hint: "É um instrumento que costuma aparecer em rodas de música animadas." }, { category: "Instrumento", word: "Sanfona", hint: "É um instrumento muito associado a festas e músicas tradicionais." },
 ];
+
+/** Only called after player-session validation; never expose the word to the infiltrator. */
+export function infiltradoSecretView(word: string | null, role: "infiltrado" | "cidadao" | "espectador") {
+  return {
+    role,
+    word: role === "cidadao" ? word : null,
+    contextHint: role === "infiltrado" ? INFILTRADO_WORDS.find((item) => item.word === word)?.hint ?? null : null,
+  };
+}
 
 /** Neutral topics: each side is only a short position, never a ready-made argument. */
 export const DEBATE_TOPICS: { title: string; sideA: string; sideB: string }[] = [

@@ -744,9 +744,16 @@ function SecretCard({ ctx }: { ctx: PartyCtx }) {
         role === "infiltrado" ? (
           <div className="space-y-2">
             <p className="font-display text-2xl party-accent">🕵️ SEU PAPEL: O INFILTRADO</p>
-            <p className="font-bold">Você NÃO sabe a palavra secreta. Só a categoria (veja acima).</p>
+            <p className="font-bold">Você NÃO sabe a palavra secreta. Use a categoria e sua dica para entrar no assunto.</p>
+            {ctx.view?.contextHint && (
+              <div className="party-panel space-y-1" aria-label="Pista secreta de contexto">
+                <p className="section-label">💡 Pista secreta de contexto</p>
+                <p className="font-semibold">{ctx.view.contextHint}</p>
+                <p className="text-sm text-muted-foreground">Só você recebe esta dica. Ela indica o assunto, não a resposta. Escreva sua própria pista, sem copiar esta frase.</p>
+              </div>
+            )}
             <ol className="list-decimal space-y-1 pl-5 text-sm">
-              <li>Dê uma pista genérica que combine com a categoria.</li>
+              <li>Dê uma pista que combine com esse contexto, sem tentar dizer a palavra.</li>
               <li>Finja naturalidade para ninguém desconfiar.</li>
               <li>Leia as pistas dos outros: se for pego, você ainda pode adivinhar a palavra e roubar a vitória.</li>
             </ol>

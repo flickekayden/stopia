@@ -153,3 +153,8 @@
 
 - [x] Real PostgreSQL antifraud tests (A–I, concurrency) and admin abuse monitoring
 - [ ] HMAC identity hash migration (waiting for owner approval)
+
+## Pistas de contexto do Infiltrado
+- [x] Associar dicas a todas as palavras e entregar somente ao infiltrado
+- [x] Mostrar a dica no cartão secreto e atualizar as regras
+- [x] Verificar testes, compilação e partida com três jogadores (187 testes passaram; integração PostgreSQL local indisponível)

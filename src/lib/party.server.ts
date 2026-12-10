@@ -66,6 +66,7 @@ import {
   AUTOR_PROMPTS,
   DEBATE_TOPICS,
   INFILTRADO_WORDS,
+  infiltradoSecretView,
   ROLETA_CHALLENGES,
   ROLETA_EVENTS,
   TRIBUNAL_CASES,
@@ -120,7 +121,7 @@ function hashSession(sessionId: string) {
 }
 
 function asJson(value: unknown) {
-  return value as Json;
+  return value as NonNullable<Json>;
 }
 
 /* ------------------------------- AI credits -------------------------------- */
@@ -1519,7 +1520,7 @@ async function judgeStop(room: RoomRow) {
 
 export async function getPartyPrivateView(input: { roomId: string; playerId: string; sessionId: string }): Promise<PartyPrivateViewData> {
   const [player, room] = await Promise.all([requireSession(input.roomId, input.playerId, input.sessionId), loadRoom(input.roomId)]);
-  const empty: PartyPrivateViewData = { role: null, word: null, myEntryId: null, mine: null };
+  const empty: PartyPrivateViewData = { role: null, word: null, contextHint: null, myEntryId: null, mine: null };
   if (room.status !== "playing" || room.round_number < 1) return empty;
   const [roundPrivate, { data: mine }] = await Promise.all([
     readPrivate<RoundPrivate>(room.id, room.round_number),
@@ -1529,12 +1530,8 @@ export async function getPartyPrivateView(input: { roomId: string; playerId: str
   const view: PartyPrivateViewData = { ...empty, mine: (myCurrent?.payload ?? null) as PartyMine | null };
   const game = gameOf(room);
   if (game === "infiltrado" && room.phase !== "reveal") {
-    if (!(roundPrivate.playerIds ?? []).includes(player.id)) view.role = "espectador";
-    else if (roundPrivate.infiltradoId === player.id) view.role = "infiltrado";
-    else {
-      view.role = "cidadao";
-      view.word = roundPrivate.word ?? null;
-    }
+    const role = !(roundPrivate.playerIds ?? []).includes(player.id) ? "espectador" : roundPrivate.infiltradoId === player.id ? "infiltrado" : "cidadao";
+    Object.assign(view, infiltradoSecretView(roundPrivate.word ?? null, role));
   }
   if (game === "autor") view.myEntryId = roundPrivate.entries?.find((entry) => entry.authorId === player.id)?.id ?? null;
   return view;
