@@ -978,14 +978,23 @@ function AutorGuess({ ctx, actions }: { ctx: PartyCtx; actions: PartyActions }) 
             {entry.id === myEntryId ? (
               <p className="text-sm font-semibold party-accent">Esta é a sua. Faça cara de paisagem.</p>
             ) : (
-              <div className="flex flex-wrap gap-2" role="group" aria-label={`Autor de: ${entry.text}`}>
-                {options.map((p) => (
-                  <button key={p.id} type="button" data-selected={guesses[entry.id] === p.id} aria-pressed={guesses[entry.id] === p.id}
-                    onClick={() => { setTouched(true); setGuesses((g) => ({ ...g, [entry.id]: p.id })); }}
-                    className="party-choice min-h-12 rounded-full px-4 text-sm font-semibold">
-                    {p.nickname}
-                  </button>
-                ))}
+              <div className="space-y-2">
+                <div className="flex flex-wrap gap-2" role="group" aria-label={`Autor de: ${entry.text}`}>
+                  {options.map((p) => {
+                    const selected = guesses[entry.id] === p.id;
+                    return (
+                      <Button key={p.id} type="button" variant={selected ? "default" : "outline"} aria-pressed={selected}
+                        onClick={() => { setTouched(true); setGuesses((g) => ({ ...g, [entry.id]: p.id })); }}
+                        className="min-h-12 rounded-full px-4 text-sm font-semibold shadow-none">
+                        {selected && <Check aria-hidden="true" />}
+                        {p.nickname}
+                      </Button>
+                    );
+                  })}
+                </div>
+                <p role="status" className="text-xs font-semibold text-muted-foreground">
+                  {guesses[entry.id] ? `Seu palpite: ${nick(ctx.players, guesses[entry.id])}.` : "Toque em um jogador para marcar seu palpite."}
+                </p>
               </div>
             )}
           </li>
